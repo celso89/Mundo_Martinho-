@@ -1,5 +1,26 @@
 [
  {
+  "title": "Mundo dos Estudantes — Rede social para estudantes",
+  "title_en": "Students' World — Social network for students",
+  "category": "apps",
+  "client": "Celso Martinho",
+  "description": "Aplicação para unir os estudantes angolanos num só lugar: conversas em grupo ou privadas, feed de novidades, eventos, descoberta de pessoas e chamadas, num ambiente simples, seguro e feito para a sua realidade.\n\nA sua missão é aproximar quem estuda, para que aprendam e cresçam juntos. Estudantes mais unidos formam angolanos melhores, e angolanos melhores constroem um país melhor.",
+  "description_en": "App that brings Angolan students together in one place: group or private chats, a news feed, events, people discovery and calls, in a simple, safe space made for their reality.\n\nIts mission is to bring students closer so they learn and grow together. United students become better Angolans, and better Angolans build a better country.",
+  "image": "estudantes-capa.webp",
+  "images": [
+   "estudantes-1.webp",
+   "estudantes-2.webp"
+  ],
+  "date": "2026-12-15",
+  "tags": [
+   "App",
+   "Chat",
+   "Feed",
+   "Eventos",
+   "Chamadas"
+  ]
+ },
+ {
   "title": "FransMat Burger — Site de encomendas",
   "title_en": "FransMat Burger — Online ordering website",
   "category": "websites",
