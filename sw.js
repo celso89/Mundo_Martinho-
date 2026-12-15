@@ -1,4 +1,4 @@
-const V='mm-v3',CORE=['./','index.html','config.json','services.json','portfolio.json','feedbacks.json','logo.webp','1.webp','2.webp','favicon.png','manifest.webmanifest'];
+const V='mm-v4',CORE=['./','index.html','config.json','services.json','portfolio.json','feedbacks.json','logo.webp','1.webp','2.webp','favicon.png','manifest.webmanifest'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
