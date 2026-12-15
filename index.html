@@ -6,21 +6,21 @@
 <title>Mundo Martinho | Websites, Automação WhatsApp, Apps e ERP em Angola</title>
 <meta name="description" content="Engenharia de software em Angola: websites profissionais a partir de 25.000 Kz, automação de WhatsApp 24/7, aplicações móveis e sistemas ERP. Peça o seu orçamento em segundos.">
 <meta name="theme-color" content="#030712">
-<link rel="canonical" href="https://mundo-martinho.onrender.com/">
+<link rel="canonical" href="https://mundo-martinho.vercel.app/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mundo Martinho | Engenharia de Software">
 <meta property="og:description" content="Websites, automação de WhatsApp, apps e ERP. Escolha mais serviços e desbloqueie prémios.">
-<meta property="og:image" content="https://mundo-martinho.onrender.com/og.jpg">
-<meta property="og:url" content="https://mundo-martinho.onrender.com/">
+<meta property="og:image" content="https://mundo-martinho.vercel.app/og.jpg">
+<meta property="og:url" content="https://mundo-martinho.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="logo.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Mundo Martinho","url":"https://mundo-martinho.onrender.com/","image":"https://mundo-martinho.onrender.com/og.jpg","areaServed":"AO","description":"Websites profissionais, automação de WhatsApp, aplicações móveis e sistemas ERP.","availableLanguage":["pt","en"]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"Mundo Martinho","url":"https://mundo-martinho.vercel.app/","image":"https://mundo-martinho.vercel.app/og.jpg","areaServed":"AO","description":"Websites profissionais, automação de WhatsApp, aplicações móveis e sistemas ERP.","availableLanguage":["pt","en"]}</script>
 <style>
 :root{--bg:#030712;--p:#0ea5e9;--pd:#0284c7;--glow:rgba(14,165,233,.4);--ok:#10b981;--gold:#fbbf24;--tx:#f8fafc;--mu:#94a3b8;--gb:rgba(255,255,255,.04);--gh:rgba(255,255,255,.09);--bd:rgba(255,255,255,.1);--bdh:rgba(255,255,255,.22);--blur:blur(18px);--r:20px;--rl:30px;--fb:'Outfit',system-ui,sans-serif;--fh:'Plus Jakarta Sans','Outfit',system-ui,sans-serif;--ease:.35s cubic-bezier(.16,1,.3,1)}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -209,7 +209,7 @@ dialog.shd{background:#0a1020;border:1px solid var(--bdh);border-radius:var(--rl
  <div class="shg" id="shg"></div>
  <div class="shl"><input id="shurl" readonly aria-label="Link"><button id="shcopy" aria-label="Copiar"><svg class="i"><use href="#copy"/></svg></button></div></div></dialog>
 <noscript><p style="padding:120px 24px;text-align:center">Ative o JavaScript para pedir o seu orçamento.</p></noscript>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js" defer></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ic=n=>`<svg class="i"><use href="#${n}"/></svg>`;
@@ -379,11 +379,16 @@ function send(){
  window.open(wa(m),'_blank','noopener');
  toast(T.sent,'chat');quote=[];ls.set('mm_quote',[]);$('#cd').value='';lastTier=0;renderGrid();renderQuote();go('servicos');
 }
-const shareUrl=()=>`${C.siteUrl}/?ref=${myRef}&src=share`;
+const siteBase=()=>/^https?:$/.test(location.protocol)?location.origin:String(C.siteUrl||'').replace(/\/$/,'');
+const shareUrl=()=>`${siteBase()}/?ref=${myRef}&src=share`;
+function qrPng(txt,px=720){
+ if(typeof qrcode!=='function')return '';
+ try{const q=qrcode(0,'M');q.addData(txt);q.make();const n=q.getModuleCount(),m=4,s=Math.max(1,Math.floor(px/(n+2*m))),z=s*(n+2*m),c=document.createElement('canvas');c.width=c.height=z;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,z,z);x.fillStyle='#000';for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))x.fillRect((k+m)*s,(r+m)*s,s,s);return c.toDataURL('image/png')}catch{return ''}
+}
 async function copyText(v){try{await navigator.clipboard.writeText(v);return true}catch{const i=$('#shurl');i.select();try{return document.execCommand('copy')}catch{return false}}}
 function openShare(){
  const u=shareUrl(),t=T.shareText,e=encodeURIComponent,q=$('#qrimg');
- if(!q.getAttribute('src'))q.src='qr.png';$('#shurl').value=u;
+ const png=qrPng(siteBase()+'/?src=qr');if(png){q.src=png;$('.dlq').href=png}$('.qrbox').hidden=!png;$('.dlq').hidden=!png;$('.shq').hidden=!png;$('#shurl').value=u;
  const web=[['WhatsApp','#25d366','chat',`https://wa.me/?text=${e(t+' '+u)}`],['Facebook','#1877f2','f',`https://www.facebook.com/sharer/sharer.php?u=${e(u)}`],['X','#000','X',`https://x.com/intent/post?text=${e(t)}&url=${e(u)}`],['Telegram','#2aabee','paper',`https://t.me/share/url?url=${e(u)}&text=${e(t)}`],['LinkedIn','#0a66c2','in',`https://www.linkedin.com/sharing/share-offsite/?url=${e(u)}`]];
  const app=[['Email','#64748b','mail',`mailto:?subject=${e('Mundo Martinho')}&body=${e(t+'\n'+u)}`],['SMS','#10b981','msg',`sms:?&body=${e(t+' '+u)}`]];
  const gl=i=>['chat','paper','msg','mail','camera','share'].includes(i)?ic(i):i;
