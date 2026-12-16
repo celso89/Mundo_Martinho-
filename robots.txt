@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mundo-martinho.vercel.app/sitemap.xml
